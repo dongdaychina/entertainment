@@ -1,6 +1,6 @@
 const CATALOG_URL = "books.json";
 const $ = (id) => document.getElementById(id);
-let books = [], selectedBook = null, rendition = null, bookInstance = null, readerFont = 18;
+let books = [], selectedBook = null, rendition = null, bookInstance = null, readerFont = 18, readerDark = false;
 const colors = ["#8d5146","#53665c","#5a607d","#a17a4c","#6e586e","#4f6c75"];
 $("year").textContent = new Date().getFullYear();
 
@@ -45,13 +45,16 @@ function closeDetail(){$("detailModal").classList.add("hidden")}
 document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeDetail));
 $("readBtn").addEventListener("click",()=>{if(selectedBook?.file)openReader(selectedBook)});
 async function openReader(b){
-  closeDetail();$("reader").classList.remove("hidden");$("reader").classList.remove("dark");$("readerTitle").textContent=b.title;
+  closeDetail();$("reader").classList.remove("hidden");readerDark=false;$("reader").classList.remove("dark");$("readerTitle").textContent=b.title;
   $("progressText").textContent="Đang mở sách…";$("chapterLabel").textContent="";
   if(rendition){try{rendition.destroy()}catch(e){}}
   $("epubView").innerHTML="";
   try{
-    bookInstance=ePub(b.file);rendition=bookInstance.renderTo("epubView",{width:"100%",height:"100%",spread:"auto",flow:"paginated"});
-    rendition.themes.default({"body":{"font-family":"Literata, Georgia, serif","line-height":"1.85","color":"#302b27","background":"transparent","padding":"0 5%"},"p":{"margin":"0 0 1em"}});
+    if(typeof ePub !== "function") throw new Error("Không tải được EPUB.js. Hãy kiểm tra kết nối Internet.");
+    bookInstance=ePub(b.file);
+    bookInstance.on("failed", err=>console.error("EPUB load failed:",err));
+    rendition=bookInstance.renderTo("epubView",{width:"100%",height:"100%",spread:"none",flow:"paginated",allowScriptedContent:false});
+    rendition.themes.default({"html":{"background":"transparent"},"body":{"font-family":"Georgia, 'Times New Roman', serif","font-size":"100%","line-height":"1.75","color":"#24231f","background":"transparent","padding":"0 7%","max-width":"42em","margin":"0 auto"},"p":{"margin":"0 0 1.1em","text-indent":"1.4em"},"h1,h2,h3":{"font-family":"Georgia, serif","line-height":"1.35","font-weight":"600"},"img":{"max-width":"100%","height":"auto"}});
     rendition.themes.fontSize(readerFont+"px");
     await rendition.display();
     const saved=localStorage.getItem("epub-progress-"+(b.id||b.title));
@@ -64,14 +67,22 @@ async function openReader(b){
       if(loc.start.cfi)localStorage.setItem("epub-progress-"+(b.id||b.title),loc.start.cfi);
     });
     rendition.on("rendered",()=>{});
-  }catch(e){$("epubView").innerHTML='<div class="empty-state">Không thể mở EPUB. Kiểm tra file có hợp lệ và đường dẫn có công khai không.</div>';$("progressText").textContent="Lỗi mở sách";}
+  }catch(e){
+    console.error("Không thể mở EPUB:",e);
+    $("epubView").innerHTML='<div class="reader-error"><strong>Không thể mở cuốn sách này.</strong><br>'+esc(e && e.message ? e.message : "Hãy kiểm tra đường dẫn EPUB, quyền truy cập công khai và kết nối Internet.")+'</div>';
+    $("progressText").textContent="Không thể tải sách";
+    rendition=null;
+  }
 }
 $("closeReader").onclick=()=>{$("reader").classList.add("hidden");if(rendition){try{rendition.destroy()}catch(e){}rendition=null}};
 $("prevPage").onclick=()=>rendition?.prev();$("nextPage").onclick=()=>rendition?.next();
 $("prevChapter").onclick=()=>rendition?.prev();$("nextChapter").onclick=()=>rendition?.next();
 $("fontDown").onclick=()=>{readerFont=Math.max(13,readerFont-1);rendition?.themes.fontSize(readerFont+"px")};
 $("fontUp").onclick=()=>{readerFont=Math.min(30,readerFont+1);rendition?.themes.fontSize(readerFont+"px")};
-$("readerTheme").onclick=()=>{$("reader").classList.toggle("dark");const dark=$("reader").classList.contains("dark");rendition?.themes.override("color",dark?"#e7dfd2":"#302b27")};
+$("readerTheme").onclick=()=>{
+  readerDark=!readerDark;$("reader").classList.toggle("dark",readerDark);
+  if(rendition){rendition.themes.override("color",readerDark?"#e4e2da":"#24231f");rendition.themes.override("background",readerDark?"#202321":"#fffefa");}
+};
 $("themeToggle").onclick=()=>{document.body.classList.toggle("night");$("themeToggle").textContent=document.body.classList.contains("night")?"☀":"☾"};
 $("searchInput").addEventListener("input",renderBooks);$("categoryFilter").addEventListener("change",renderBooks);$("sortFilter").addEventListener("change",renderBooks);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetail();$("reader").classList.add("hidden")}});

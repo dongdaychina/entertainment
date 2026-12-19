@@ -1,6 +1,6 @@
 # DongDayChina EPUB Library
 
-Thư viện EPUB tĩnh chạy trên GitHub Pages. Giao diện đọc dùng epub.js từ jsDelivr.
+Thư viện EPUB tĩnh chạy trên GitHub Pages. Giao diện đọc tối giản kiểu Kindle, dùng epub.js từ jsDelivr.
 
 ## Cấu trúc triển khai đề xuất
 
@@ -70,5 +70,5 @@ Nếu dùng repository `dongdaychina.github.io` làm trang chủ, có thể đ�
 - Không đặt GitHub Personal Access Token trong JavaScript hoặc website công khai.
 - Chỉ đăng tải sách bạn sở hữu hoặc có quyền phân phối. Repo Public đồng nghĩa file EPUB có thể được tải trực tiếp bởi bất kỳ ai.
 - Dùng file EPUB không DRM; một số sách có DRM không thể đọc bằng trình đọc trên web.
-- epub.js được tải từ jsDelivr nên trình đọc cần kết nối Internet.
+- epub.js được tải từ jsDelivr nên trình đọc cần kết nối Internet. Trình đọc có nền sáng/tối, chỉnh cỡ chữ, thanh tiến độ và lưu vị trí đọc trên thiết bị.
 - Chỉ thêm nhạc bạn có quyền sử dụng; file nhạc đặt trong repo Public có thể được mọi người tải trực tiếp.
