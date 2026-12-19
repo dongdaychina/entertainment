@@ -1,3 +1,7 @@
 {
-  "tracks": []
+  "tracks": [  {
+      "title": "Tri Ngã",
+      "artist": "OST Kiếm Li",
+      "file": "assets/music/tringa.mp3"
+    }]
 }

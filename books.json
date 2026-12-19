@@ -1,3 +1,14 @@
 {
-  "books": []
+  "books": [    {
+      "id": "kiemlai",
+      "title": "Kiếm Lai",
+      "author": "Phong Hỏa Hí Chư Hầu",
+      "category": "Tiên hiệp",
+      "description": "Thiếu niên Trần Bình An bị gãy trường sinh kiều...",
+      "file": "https://raw.githubusercontent.com/dongdaychina/epub-library/main/books/kiemlai.epub",
+      "cover": "https://raw.githubusercontent.com/dongdaychina/epub-library/main/covers/biakiemlai.jpg",
+      "language": "Tiếng Việt",
+      "updated": "2026-12-19",
+      "color": "#8d5146"
+    }]
 }
