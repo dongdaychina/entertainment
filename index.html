@@ -1,49 +1,34 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f0e7"><meta name="description" content="Thư viện truyện EPUB DongDayChina. Đọc trực tuyến và tải sách miễn phí.">
-<title>Thư viện truyện — DongDayChina</title>
-<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="./"><span class="brand-mark">D</span><span>DongDay<span>China</span><small>READING ROOM</small></span></a>
-  <nav><a class="active" href="#library">Thư viện</a><a href="#about">Giới thiệu</a></nav>
-  <button class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện">☾</button>
-</header>
-<main>
-  <section class="hero">
-    <div class="hero-copy"><div class="eyebrow"><i></i> KHÔNG GIAN ĐỌC CỦA BẠN</div>
-      <h1>Mở một cuốn sách,<br><em>bước vào thế giới mới.</em></h1>
-      <p>Khám phá bộ sưu tập truyện EPUB. Đọc trực tuyến hoặc tải về để thưởng thức bất cứ lúc nào.</p>
-      <a class="primary-btn" href="#library">Khám phá thư viện <b>↓</b></a>
-    </div>
-    <div class="hero-visual" aria-hidden="true"><div class="book-shadow"></div><div class="book-cover"><span class="cover-top">DONGDAYCHINA · BOOKS</span><div class="cover-art">読</div><strong>THE<br>READING<br>ROOM</strong><span class="cover-bottom">A WORLD BETWEEN PAGES</span></div><div class="floating-note">✦ &nbsp; Your next story awaits</div></div>
-  </section>
-  <section class="library-section" id="library">
-    <div class="section-head"><div><div class="eyebrow">01 / BỘ SƯU TẬP</div><h2>Thư viện <em>truyện</em></h2></div><span class="book-count" id="bookCount">Đang tải thư viện…</span></div>
-    <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm tên truyện, tác giả..."></label><select id="categoryFilter" aria-label="Lọc thể loại"><option value="">Tất cả thể loại</option></select><select id="sortFilter" aria-label="Sắp xếp"><option value="newest">Mới cập nhật</option><option value="title">Tên A–Z</option></select></div>
-    <div id="bookGrid" class="book-grid"><div class="empty-state">Đang tải danh sách truyện…</div></div>
-    <div id="emptyState" class="empty-state hidden">Không tìm thấy truyện phù hợp.</div>
-  </section>
-  <section class="about-section" id="about"><div class="about-symbol">D.</div><div><div class="eyebrow">02 / DONGDAYCHINA READING ROOM</div><h2>Mỗi trang sách<br><em>là một hành trình.</em></h2><p>Thư viện EPUB cộng đồng, nơi bạn có thể khám phá, đọc và lưu lại những câu chuyện yêu thích.</p></div></section>
-</main>
-<footer><a class="brand footer-brand" href="./"><span class="brand-mark">D</span><span>DongDay<span>China</span><small>READING ROOM</small></span></a><span>© <span id="year"></span> DongDayChina</span><a href="#library">Về thư viện ↑</a></footer>
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vấn Tâm · Đọc truyện EPUB & Giọng kể trầm ấm</title>
+    <meta
+      name="description"
+      content="Trình đọc truyện định dạng EPUB trực tiếp trên trình duyệt kết hợp các giọng đọc nam, nữ trầm ấm và nhạc nền thư giãn."
+    />
+    <meta
+      property="og:title"
+      content="Vấn Tâm · Đọc truyện EPUB & Giọng kể trầm ấm"
+    />
+    <meta
+      property="og:description"
+      content="Trình đọc truyện định dạng EPUB trực tiếp trên trình duyệt kết hợp các giọng đọc nam, nữ trầm ấm và nhạc nền thư giãn."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DYA-fxqL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwswM2Pt.css">
+  </head>
+  <body class="bg-[#FAFAFA] text-[#18181B] antialiased selection:bg-[#2563EB]/15 selection:text-[#1E40AF]">
+    <div id="root"></div>
+  </body>
+</html>
 
-<!-- Trình phát nhạc nền -->
-<aside class="music-player" id="musicPlayer" aria-label="Nhạc nền">
-  <audio id="backgroundAudio" loop preload="none"></audio>
-  <div class="music-top"><span class="music-icon">♫</span><div class="music-heading"><strong>NHẠC NỀN</strong><small id="musicStatus">Chọn nhạc để thư giãn khi đọc</small></div><button id="musicCollapse" class="music-collapse" aria-label="Thu gọn trình phát">−</button></div>
-  <div class="music-controls" id="musicControls">
-    <select id="musicSelect" aria-label="Chọn nhạc"><option value="">Chưa có bài nhạc</option></select>
-    <div class="music-actions"><button id="musicPlay" class="music-play" type="button" disabled>▶ Phát</button><label class="volume-control" title="Âm lượng">♪ <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Âm lượng"></label></div>
-    <label class="local-music">＋ Chọn nhạc từ máy<input id="localMusicFile" type="file" accept="audio/*"></label>
-  </div>
-</aside>
-
-<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-backdrop" data-close></div><div class="detail-panel"><button class="close-btn" data-close aria-label="Đóng">×</button><div class="detail-cover" id="detailCover"></div><div class="detail-info"><div class="eyebrow" id="detailCategory">TRUYỆN EPUB</div><h2 id="detailTitle"></h2><p class="author" id="detailAuthor"></p><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions"><button class="primary-btn" id="readBtn">Đọc ngay ↗</button><a class="secondary-btn" id="downloadBtn" download>Tải EPUB ↓</a></div></div></div></div>
-
-<div class="reader hidden" id="reader"><header class="reader-bar"><button id="closeReader" class="reader-back">← <span>Thư viện</span></button><strong id="readerTitle">Đang đọc</strong><div class="reader-controls"><button id="fontDown" aria-label="Giảm cỡ chữ">A−</button><button id="fontUp" aria-label="Tăng cỡ chữ">A+</button><button id="readerTheme" aria-label="Đổi nền đọc">◐</button></div></header><div class="reader-progress"><span id="progressText">Đang mở sách…</span><div class="progress-track"><i id="progressBar"></i></div></div><div class="reader-layout"><button class="page-arrow" id="prevPage" aria-label="Trang trước">‹</button><div id="epubView"></div><button class="page-arrow" id="nextPage" aria-label="Trang sau">›</button></div><footer class="reader-footer"><span id="chapterLabel"> </span><span><button id="prevChapter">Chương trước</button><button id="nextChapter">Chương tiếp</button></span></footer></div>
-<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script><script src="app.js"></script>
-</body></html>
